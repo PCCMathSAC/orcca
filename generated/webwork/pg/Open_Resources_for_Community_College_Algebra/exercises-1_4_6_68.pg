@@ -1,0 +1,90 @@
+#############################################
+###       Generated from PreTeXt source      
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(1.4.6.68)
+## Author()
+## Institution()
+## Language(en-US)
+
+DOCUMENT();
+
+#############
+# Load Macros
+#############
+
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "contextCurrency.pl",
+  "contextForm.pl",
+  "parserPopUp.pl",
+  "ORCCA.pl",
+  "PGcourse.pl",
+);
+COMMENT('Authored in PreTeXt');
+
+#######
+# Setup
+#######
+
+$b = random(250, 400, 10);
+$r = random(100, 200, 5);
+$n = random(4, 8);
+Context("Currency")->flags->set(trimTrailingZeros => 1);
+$base = Currency($b);
+$rate = Currency($r);
+$total = Currency($b + $r*$n);
+Context()->variables->are(n => 'Real');
+$proposed_solution = (random(0,1)) ? $n : $n + non_zero_random(-1, 3);
+$left = Formula("$b + $r n");
+$right = Formula($total->value);
+Context("LimitedNumeric");
+$lefteval = Real($left->eval(n => $proposed_solution));
+$righteval = Real($right->eval(n => $proposed_solution));
+$dropdown = DropDown(
+  ["Yes, it is a solution.", "No, it is not a solution."],
+  ($lefteval == $righteval) ? 0 : 1, showInStatic => 0
+);
+
+######
+# Body
+######
+
+BEGIN_PGML
+The rental fee for a beach house is [`[$base]`] plus [`[$rate]`] per night. If you stay [`n`] nights, the total is [`[$left]\text{.}`] You stayed and the total was [`[$total]\text{,}`] giving the equation [`[$left]=[$right]\text{.}`] Did you stay [`[$proposed_solution]`] nights?
+
+[#
+    [.[`[$left->TeX]`].]
+    [.[`=`].]
+    [.[`[$right->TeX]`].]*
+
+    [.[_]{$lefteval}{3}.]
+    [.[`\wonder{=}`].]
+    [.[`[$righteval->TeX]`].]
+#]{
+      align => 'rcl',
+      valign => 'middle',
+}
+
+[_]{$dropdown}{5}
+
+END_PGML
+
+#############
+# End Problem
+#############
+
+ENDDOCUMENT();

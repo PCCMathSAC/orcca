@@ -1,0 +1,105 @@
+#############################################
+###       Generated from PreTeXt source      
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(3.3.5.12)
+## Author()
+## Institution()
+## Language(en-US)
+
+DOCUMENT();
+
+#############
+# Load Macros
+#############
+
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "parserAssignment.pl",
+  "contextForm.pl",
+  "ORCCA.pl",
+  "PGcourse.pl",
+);
+COMMENT('Authored in PreTeXt');
+
+#######
+# Setup
+#######
+
+@x = (1 .. 5);
+$f = Formula("2^x");
+@y = map{$f->eval(x => $_)} (@x);
+Context("Numeric")->variables->add(y => 'Real');
+parser::Assignment->Allow;
+$eq=Formula("y = $f");
+
+#############################
+# Exercise Group Introduction
+#############################
+
+BEGIN_PGML
+Write an equation in the form [`y=\ldots`] suggested by the pattern in the table.
+
+END_PGML
+
+######
+# Body
+######
+
+BEGIN_PGML
+[#
+    [.[`x`].]{
+      rowbottom => '2',
+    }
+    [.[`y`].]*
+
+    [.[`[$x[0]]`].]
+    [.[`[$y[0]]`].]*
+
+    [.[`[$x[1]]`].]
+    [.[`[$y[1]]`].]*
+
+    [.[`[$x[2]]`].]
+    [.[`[$y[2]]`].]*
+
+    [.[`[$x[3]]`].]
+    [.[`[$y[3]]`].]*
+
+    [.[`[$x[4]]`].]
+    [.[`[$y[4]]`].]
+#]{
+      align => 'rl',
+      valign => 'middle',
+}
+
+[_]{$eq}{20}
+
+END_PGML
+
+##########
+# Solution
+##########
+
+BEGIN_PGML_SOLUTION
+Each [`y`]-value is [`2`] being raised to a higher and higher power; spefically to the power [`x`] So the equation is [`[$eq]\text{.}`]
+
+END_PGML_SOLUTION
+
+#############
+# End Problem
+#############
+
+ENDDOCUMENT();

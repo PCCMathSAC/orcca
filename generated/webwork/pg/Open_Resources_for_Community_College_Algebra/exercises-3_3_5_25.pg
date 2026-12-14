@@ -1,0 +1,96 @@
+#############################################
+###       Generated from PreTeXt source      
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(3.3.5.25)
+## Author()
+## Institution()
+## Language(en-US)
+
+DOCUMENT();
+
+#############
+# Load Macros
+#############
+
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "contextFraction.pl",
+  "ORCCA.pl",
+  "PGcourse.pl",
+);
+COMMENT('Authored in PreTeXt');
+
+#######
+# Setup
+#######
+
+@x = num_sort(random_subset(5, 1 .. 9));
+@y = num_sort(random_subset(5, 1 .. 9));
+($a,$b) = num_sort(random_subset(2, 0 .. 4));
+Context("LimitedFraction")->flags->set(allowMixedNumbers => 0, showMixedNumbers => 0);
+$m = Fraction($y[$b] - $y[$a], $x[$b] - $x[$a]);
+
+#############################
+# Exercise Group Introduction
+#############################
+
+BEGIN_PGML
+Find the rate of change between the two given points.
+
+END_PGML
+
+######
+# Body
+######
+
+BEGIN_PGML
+[#
+    [.[`x`].]{
+      rowbottom => '2',
+    }
+    [.[`y`].]*
+
+    [.[`[$x[0]]`].]
+    [.[`[$y[0]]`].]*
+
+    [.[`[$x[1]]`].]
+    [.[`[$y[1]]`].]*
+
+    [.[`[$x[2]]`].]
+    [.[`[$y[2]]`].]*
+
+    [.[`[$x[3]]`].]
+    [.[`[$y[3]]`].]*
+
+    [.[`[$x[4]]`].]
+    [.[`[$y[4]]`].]
+#]{
+      align => 'r!{\vrule width 0.07em}r',
+      valign => 'middle',
+}
+
+From [`x=[$x[$a]]`] to [`x=[$x[$b]]\text{.}`]
+
+[_]{$m}{5}
+
+END_PGML
+
+#############
+# End Problem
+#############
+
+ENDDOCUMENT();

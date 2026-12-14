@@ -1,0 +1,235 @@
+#############################################
+###       Generated from PreTeXt source      
+###                                          
+###         https://pretextbook.org          
+###                                          
+#############################################
+## DBsubject()
+## DBchapter()
+## DBsection()
+## Level()
+## KEYWORDS()
+## TitleText1()
+## EditionText1()
+## AuthorText1()
+## Section1(not reported)
+## Problem1(3.2.9)
+## Author()
+## Institution()
+## Language(en-US)
+
+DOCUMENT();
+
+#############
+# Load Macros
+#############
+
+loadMacros(
+  "PGstandard.pl",
+  "PGML.pl",
+  "AnswerFormatHelp.pl",
+  "PGlateximage.pl",
+  "scaffold.pl",
+  "parserGraphTool.pl",
+  "ORCCA.pl",
+  "PGcourse.pl",
+);
+COMMENT('Authored in PreTeXt');
+COMMENT('This problem is scaffolded with multiple parts');
+
+#######
+# Setup
+#######
+
+Context("Point");
+$gt = GraphTool(
+  "{point,(-6,-12)}",
+  "{point,(-3,-8)}",
+  "{point,(0,-4)}",
+  "{point,(3,0)}",
+  "{point,(6,4)}",
+  "{line,solid,(-6,-12),(-3,-8)}"
+)->with(
+  bBox => [-7, 5, 7, -15],
+  availableTools => [ "PointTool", "LineTool" ],
+  showCoordinateHints => 0,
+  showInStatic => 0,
+);
+
+$image_1 = createLaTeXImage();
+$image_1->addToPreamble(latexImagePreamble());
+$image_1->BEGIN_LATEX_IMAGE
+\begin{tikzpicture}
+  \begin{axis}[
+      ymin=-15,
+      ymax=5,
+      ytick=,
+      minor ytick={-15,-14,...,5},
+      width=0.47\orccaprintwidth,
+      clip=false
+    ]
+    \addplot+[] {4/3*x - 4};
+    \addplot[soliddot] coordinates {(-6,-12)} node[right]{\((-6,-12)\)};
+    \addplot[soliddot] coordinates {(-3,-8)}  node[left]{\((-6,-8)\)};
+    \addplot[soliddot] coordinates {(0,-4)}   node[left]{\((-6,-4)\)};
+    \addplot[soliddot] coordinates {(3,0)}    node[left]{\((-6,0)\)};
+    \addplot[soliddot] coordinates {(6,4)}    node[left]{\((-6,4)\)};
+  \end{axis}
+\end{tikzpicture}
+
+END_LATEX_IMAGE
+
+######
+# Body
+######
+
+BEGIN_PGML
+Plot a graph for the equation [`y=\frac{4}{3}x-4\text{.}`]
+
+END_PGML
+
+##########
+# Scaffold
+##########
+
+Scaffold::Begin(numbered => 1,is_open => "correct_or_first_incorrect",can_open => always,);
+
+#########
+# Section
+#########
+
+Section::Begin("");
+
+BEGIN_PGML
+First, make a table. This equation doesn't have any context to help us choose [`x`]-values for a table. We could use [`x`]-values like [`-2\text{,}`] [`-1\text{,}`] and so on. But take note that there is a fraction in the equation. If we are clever, we can avoid fraction arithmetic which is a source of human error. If we use only multiples of [`3`] for the [`x`]-values, then multiplying by [`\frac{4}{3}`] will leave us with an integer. So we decide to use [`-6\text{,}`] [`-3\text{,}`] [`0\text{,}`] [`3\text{,}`] and [`6`] for [`x\text{.}`]
+
+[#
+    [.[`x`].]{
+      rowbottom => '2',
+    }
+    [.[`y=\frac{4}{3}x-4`].]{
+      halign => 'c',
+    }
+    [.Point.]*
+
+    [.[`-6`].]{
+      rowbottom => '1',
+    }
+    [.[_]{-12}{5}.]
+    [.[_]{Point(-6,-12)}{5}.]*
+
+    [.[`-3`].]{
+      rowbottom => '1',
+    }
+    [.[_]{-8}{5}.]
+    [.[_]{Point(-3,-8)}{5}.]*
+
+    [.[`0`].]{
+      rowbottom => '1',
+    }
+    [.[_]{-4}{5}.]
+    [.[_]{Point(0,-4)}{5}.]*
+
+    [.[`3`].]{
+      rowbottom => '1',
+    }
+    [.[_]{0}{5}.]
+    [.[_]{Point(3,0)}{5}.]*
+
+    [.[`6`].]
+    [.[_]{4}{5}.]
+    [.[_]{Point(6,4)}{5}.]
+#]{
+      align => 'r|r|c',
+}
+
+END_PGML
+
+##########
+# Solution
+##########
+
+BEGIN_PGML_SOLUTION
+[#
+    [.[`x`].]{
+      rowbottom => '2',
+    }
+    [.[`y=\frac{4}{3}x-4`].]{
+      halign => 'c',
+    }
+    [.Point.]*
+
+    [.[`-6`].]{
+      rowbottom => '1',
+    }
+    [.[`-12`].]
+    [.[`(-6,-12)`].]*
+
+    [.[`-3`].]{
+      rowbottom => '1',
+    }
+    [.[`-8`].]
+    [.[`(-3,-8)`].]*
+
+    [.[`0`].]{
+      rowbottom => '1',
+    }
+    [.[`-4`].]
+    [.[`(0,-4)`].]*
+
+    [.[`3`].]{
+      rowbottom => '1',
+    }
+    [.[`0`].]
+    [.[`(3,0)`].]*
+
+    [.[`6`].]
+    [.[`4`].]
+    [.[`(6,4)`].]
+#]{
+      align => 'r|r|c',
+}
+
+END_PGML_SOLUTION
+
+Section::End();
+
+#########
+# Section
+#########
+
+Section::Begin("");
+
+BEGIN_PGML
+Use points from the table to graph the equation.
+
+[_]{$gt}{1}
+
+END_PGML
+
+##########
+# Solution
+##########
+
+BEGIN_PGML_SOLUTION
+[#
+    [.
+        First, plot each point carefully. Then connect the points with a smooth line/curve. Here, the curve is a straight line.
+    .]
+    [.
+        [@image(insertGraph($image_1), width=>282, alt=>qq"")@]* 
+
+    .]
+#]*{align => 'p{0.47}p{0.47}'}
+
+END_PGML_SOLUTION
+
+Section::End();
+
+Scaffold::End();
+
+#############
+# End Problem
+#############
+
+ENDDOCUMENT();
